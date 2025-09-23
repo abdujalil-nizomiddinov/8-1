@@ -1,23 +1,61 @@
-const form: HTMLFormElement = document.querySelector("form") as HTMLFormElement;
-const inp1: HTMLInputElement = document.querySelector(
-  "#inp1"
-) as HTMLInputElement;
-const inp2: HTMLInputElement = document.querySelector(
-  "#inp2"
-) as HTMLInputElement;
-
-function calc(boy: number, vazn: number) {
-  const boy2: number = boy / 100;
-  const boy3: number = boy2 * boy2;
-  return vazn / boy3;
-}
+// src/main.ts
+const form = document.getElementById("boxForm") as HTMLFormElement;
+const output = document.getElementById("output") as HTMLDivElement;
+const clearBtn = document.getElementById("clearBtn") as HTMLButtonElement;
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
-  const boy: number = parseFloat(inp1.value);
-  const vazn: number = parseInt(inp2.value);
-  const bmi: number = Number(calc(boy, vazn).toFixed(1));
-  if (bmi <= 18.5) {
-    console.log("underweight");
+
+  const shape = (document.getElementById("shape") as HTMLSelectElement).value;
+  const width =
+    parseInt((document.getElementById("boxWidth") as HTMLInputElement).value) ||
+    100;
+  const height =
+    parseInt(
+      (document.getElementById("boxHeight") as HTMLInputElement).value
+    ) || 100;
+  const borderPx = (document.getElementById("borderPx") as HTMLSelectElement)
+    .value;
+  const borderType = (
+    document.getElementById("borderType") as HTMLSelectElement
+  ).value;
+  const borderColor = (
+    document.getElementById("borderColor") as HTMLSelectElement
+  ).value;
+  const bgColor = (document.getElementById("bgColor") as HTMLSelectElement)
+    .value;
+  const cursor = (document.getElementById("cursorType") as HTMLSelectElement)
+    .value;
+  const boxCount =
+    parseInt((document.getElementById("boxCount") as HTMLInputElement).value) ||
+    1;
+
+  for (let i = 0; i < boxCount; i++) {
+    const box = document.createElement("div");
+
+    box.style.width = width + "px";
+    box.style.height = height + "px";
+    box.style.backgroundColor = bgColor;
+    box.style.border =
+      borderPx === "0" || borderType === "none"
+        ? "none"
+        : `${borderPx}px ${borderType} ${borderColor}`;
+    box.style.cursor = cursor;
+    box.style.display = "inline-block";
+    box.style.margin = "10px";
+    box.style.transition = "all 0.2s ease";
+
+    if (shape === "circle") {
+      box.style.borderRadius = "50%";
+    } else {
+      box.style.borderRadius = "0";
+    }
+
+    output.appendChild(box);
   }
+});
+
+clearBtn.addEventListener("click", () => {
+  output.innerHTML = "";
+  form.reset();
 });
